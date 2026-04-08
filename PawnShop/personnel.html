@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>\n  <link rel="icon" type="image/x-icon" href="image/favicon.ico" />\n  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawnShop | South Park</title>
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <noscript><div class="noscript-msg">Ce site nécessite JavaScript pour fonctionner. Veuillez l'activer dans votre navigateur.</div></noscript>
+
+  <!-- ── NAVBAR ── -->
+  <header class="navbar scrolled" id="navbar">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="navbar-brand">
+      <img src="image/logo_pawn_shop-removebg-preview.png" alt="PawnShop" class="navbar-logo" />
+      <span class="nb-title">PawnShop</span>
+    </a>
+  </header>
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link">Accueil</a>
+      <a href="catalogue.html" class="sidebar-link">Catalogue</a>
+      <a href="avis.html" class="sidebar-link">Avis</a>
+      <a href="recrutement.html" class="sidebar-link">Recrutement</a>
+      <a href="contact.html" class="sidebar-link">Contact</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <p class="sb-label">Personnel</p>
+      <a href="personnel.html" class="sb-connexion active">Connexion</a>
+      <button class="sb-btn" onclick="location.href='personnel.html'">Se connecter</button>
+      <img src="image/logo_pawn_shop-removebg-preview.png" alt="PawnShop" class="sb-logo" />
+    </div>
+  </aside>
+
+  <main>
+    <!-- ── MODAL CONNEXION ── -->
+    <div class="auth-overlay open" id="authLogin" role="dialog" aria-modal="true" aria-label="Connexion">
+      <div class="auth-modal">
+        <button class="auth-close" onclick="location.href='index.html'">✕</button>
+        <h2 class="auth-title">Connexion</h2>
+        <p class="auth-desc">Accédez à votre espace PawnShop.</p>
+        <div class="auth-sep"></div>
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="fg">
+            <label for="loginUser">Nom d'utilisateur</label>
+            <input type="text" id="loginUser" placeholder="Ex: admin" required autocomplete="username" />
+          </div>
+          <div class="fg">
+            <label for="loginPass">Mot de passe</label>
+            <div class="pass-wrap">
+              <input type="password" id="loginPass" placeholder="••••••••" required autocomplete="current-password" />
+              <button type="button" class="pass-see" id="passToggle">Voir</button>
+            </div>
+          </div>
+          <label class="auth-check"><input type="checkbox" id="loginRemember" /> Se souvenir de moi</label>
+          <button type="submit" class="auth-submit">SE CONNECTER</button>
+        </form>
+        <p class="auth-links">
+          <a href="#" id="goReset">Mot de passe oublié ?</a>
+          <span>•</span>
+          Pas encore de compte ?
+          <a href="#" id="goRegister">Créer un compte</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- ── MODAL INSCRIPTION ── -->
+    <div class="auth-overlay" id="authRegister" role="dialog" aria-modal="true" aria-label="Inscription">
+      <div class="auth-modal">
+        <button class="auth-close" id="closeRegister">✕</button>
+        <h2 class="auth-title">Inscription</h2>
+        <p class="auth-desc">Créez votre accès PawnShop.</p>
+        <div class="auth-sep"></div>
+        <form class="auth-form" id="registerForm" novalidate>
+          <div class="fg-row">
+            <div class="fg">
+              <label for="regPrenom">Prénom RP</label>
+              <input type="text" id="regPrenom" placeholder="Ex: Jordan" required />
+            </div>
+            <div class="fg">
+              <label for="regNom">Nom RP</label>
+              <input type="text" id="regNom" placeholder="Ex: Black" required />
+            </div>
+          </div>
+          <div class="fg">
+            <label for="regUsername">Nom d'utilisateur</label>
+            <input type="text" id="regUsername" placeholder="Ex: jordanblack" required autocomplete="username" />
+          </div>
+          <div class="fg-row">
+            <div class="fg">
+              <label for="regId">ID Personnel</label>
+              <input type="text" id="regId" placeholder="Ex: 48291" required />
+            </div>
+            <div class="fg">
+              <label for="regPass">Mot de passe</label>
+              <div class="pass-wrap">
+                <input type="password" id="regPass" placeholder="••••••••" required autocomplete="new-password" />
+                <button type="button" class="pass-see" id="passToggleReg">Voir</button>
+              </div>
+            </div>
+          </div>
+          <label class="auth-check"><input type="checkbox" id="regAccept" required /> J'accepte les clauses de confidentialité et le traitement des données.</label>
+          <button type="submit" class="auth-submit">S'INSCRIRE</button>
+        </form>
+        <p class="auth-links">
+          Déjà un compte ?
+          <a href="#" id="goLoginFromReg">Se connecter</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- ── MODAL RÉINITIALISATION ── -->
+    <div class="auth-overlay" id="authReset" role="dialog" aria-modal="true" aria-label="Réinitialisation">
+      <div class="auth-modal">
+        <button class="auth-close" id="closeReset">✕</button>
+        <h2 class="auth-title">Réinitialisation</h2>
+        <p class="auth-desc">Envoyez une demande pour réinitialiser le mot de passe d'un compte.</p>
+        <div class="auth-sep"></div>
+        <form class="auth-form" id="resetForm" novalidate>
+          <div class="fg">
+            <label for="resetUser">Nom d'utilisateur</label>
+            <input type="text" id="resetUser" placeholder="Ex: artiste42" required />
+          </div>
+          <div class="fg">
+            <label for="resetPrecision">Précision</label>
+            <input type="text" id="resetPrecision" placeholder="Ex: mot de passe oublié" required />
+          </div>
+          <button type="submit" class="auth-submit">ENVOYER LA DEMANDE</button>
+        </form>
+        <p class="auth-links">
+          Retour à la
+          <a href="#" id="goLoginFromReset">connexion</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── Toast ── -->
+  <div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <p class="footer-label">P A W N S H O P</p>
+    <p class="footer-copy">© 2026 PawnShop. Tous droits réservés.</p>
+    <div class="footer-legal">
+      <a href="confidentialite.html">Politique de confidentialité</a>
+      <span>|</span>
+      <a href="mentions.html">Mentions légales</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

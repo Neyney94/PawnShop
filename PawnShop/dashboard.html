@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>\n  <link rel="icon" type="image/x-icon" href="image/favicon.ico" />\n  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawnShop | South Park</title>
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+    <link rel="icon" type="image/x-icon" href="image/favicon.ico" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PawnShop | South Park</title>
+    <link rel="stylesheet" href="css/style.css?v=4" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <noscript><div class="noscript-msg">Ce site nécessite JavaScript pour fonctionner. Veuillez l'activer dans votre navigateur.</div></noscript>
+
+  <!-- ── DASH SIDEBAR ── -->
+  <aside class="dsb" id="dashSidebar">
+    <div class="dsb-brand">
+      <img src="image/logo_pawn_shop-removebg-preview.png" alt="PawnShop" class="dsb-logo" />
+      <span class="dsb-name">PawnShop</span>
+    </div>
+
+    <a href="index.html" class="dsb-home"><span class="dsb-ico">🏠</span> Accueil</a>
+
+    <p class="dsb-cat">Mon espace</p>
+    <nav class="dsb-nav">
+      <a href="#" class="dsb-link active" data-page="tableau-de-bord"><span class="dsb-ico">📊</span> Tableau de bord</a>
+      <div class="dsb-group">
+        <a href="#" class="dsb-link dsb-parent" data-page="mon-profil"><span class="dsb-ico">👤</span> Mon profil <span class="dsb-arrow">›</span></a>
+        <div class="dsb-children">
+          <a href="#" class="dsb-link dsb-child" data-page="mes-payes"><span class="dsb-child-dot"></span> Mes payes</a>
+        </div>
+      </div>
+      <a href="#" class="dsb-link" data-page="ventes" data-perm="Gestion des ventes"><span class="dsb-ico">🛒</span> Mes ventes</a>
+    </nav>
+
+    <p class="dsb-cat" data-perm-cat="admin">Administration</p>
+    <nav class="dsb-nav" data-perm-nav="admin">
+      <a href="#" class="dsb-link" data-page="comptes" data-perm="Gestion des comptes"><span class="dsb-ico">👥</span> Comptes</a>
+      <a href="#" class="dsb-link" data-page="mdp" data-perm="Gestion des comptes"><span class="dsb-ico">🔑</span> Mot de passe</a>
+      <a href="#" class="dsb-link" data-page="paies" data-perm="Gestion des paies"><span class="dsb-ico">💵</span> Paies</a>
+      <a href="#" class="dsb-link" data-page="grade" data-perm="Gestion des grades"><span class="dsb-ico">⭐</span> Grade</a>
+      <a href="#" class="dsb-link" data-page="admin-journal" data-perm="admin"><span class="dsb-ico">📋</span> Journal</a>
+    </nav>
+
+    <p class="dsb-cat" data-perm-cat="direction">Direction</p>
+    <nav class="dsb-nav" data-perm-nav="direction">
+      <a href="#" class="dsb-link" data-page="rendez-vous" data-perm="Gestion des rendez-vous"><span class="dsb-ico">📅</span> Rendez-vous</a>
+      <a href="#" class="dsb-link" data-page="recrutement" data-perm="Gestion du recrutement"><span class="dsb-ico">📝</span> Recrutement</a>
+      <a href="#" class="dsb-link" data-page="admin-avis" data-perm="Gestion des avis"><span class="dsb-ico">⭐</span> Avis</a>
+      <a href="#" class="dsb-link" data-page="admin-catalogue" data-perm="Gestion du catalogue"><span class="dsb-ico">🏷️</span> Catalogue</a>
+      <a href="#" class="dsb-link" data-page="admin-stock" data-perm="Gestion du stock"><span class="dsb-ico">📦</span> Stock</a>
+      <div class="dsb-group" data-perm="Gestion du recrutement">
+        <a href="#" class="dsb-link dsb-parent" data-page="demande-contrat"><span class="dsb-ico">📄</span> Demande de contrat <span class="dsb-arrow">›</span></a>
+        <div class="dsb-children">
+          <a href="#" class="dsb-link dsb-child" data-page="contrats-en-cours"><span class="dsb-child-dot"></span> Demandes en cours</a>
+        </div>
+      </div>
+      <div class="dsb-group" data-perm="Gestion des licenciements">
+        <a href="#" class="dsb-link dsb-parent" data-page="demande-licenciement"><span class="dsb-ico">🚫</span> Demande de licenciement <span class="dsb-arrow">›</span></a>
+        <div class="dsb-children">
+          <a href="#" class="dsb-link dsb-child" data-page="licenciements-en-cours"><span class="dsb-child-dot"></span> Demandes en cours</a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="dsb-bottom">
+      <button class="dsb-logout" id="dashLogoutBtn">⬅ Déconnexion</button>
+    </div>
+  </aside>
+
+  <!-- ── DASH MOBILE TOGGLE ── -->
+  <button class="dsb-toggle" id="dsbToggle" aria-label="Menu">☰</button>
+  <div class="dsb-backdrop" id="dsbBackdrop"></div>
+
+  <!-- ── DASH CONTENT ── -->
+  <div class="dash-main" id="dashboard">
+
+    <!-- ═══ PAGE : TABLEAU DE BORD ═══ -->
+    <div class="dp active" id="page-tableau-de-bord">
+      <h2 class="dp-title">Tableau de Bord</h2>
+
+
+      <!-- User card -->
+      <div class="tdb-user-card">
+        <div class="tdb-avatar" id="tdbAvatar">A</div>
+        <div class="tdb-user-info">
+          <h3 id="tdbUserName">Admin System</h3>
+          <div class="tdb-badges">
+            <span class="tdb-badge-role" id="tdbBadgeRole">🔒 —</span>
+            <span class="tdb-badge-comm">Commission : <strong id="tdbCommRate">0%</strong></span>
+          </div>
+        </div>
+        <div class="tdb-user-stats">
+          <div class="tdb-us"><span class="tdb-us-ico">🏦</span><span class="tdb-us-lbl">Transactions</span><span class="tdb-us-val" id="tdbTransactions">0</span></div>
+          <div class="tdb-us"><span class="tdb-us-ico">$</span><span class="tdb-us-lbl">Volume</span><span class="tdb-us-val tdb-white" id="tdbVolume">0 $</span></div>
+          <div class="tdb-us"><span class="tdb-us-ico">💰</span><span class="tdb-us-lbl">Mes Gains</span><span class="tdb-us-val tdb-green" id="tdbGains">0 $</span></div>
+        </div>
+      </div>
+
+      <!-- Graphique -->
+      <div class="tdb-chart-card">
+        <h3 class="tdb-card-title">📈 Performance Entreprise</h3>
+        <div class="tdb-legend">
+          <span class="tdb-leg"><span class="tdb-leg-dot tdb-leg-red"></span> Sorties Stock</span>
+          <span class="tdb-leg"><span class="tdb-leg-dot tdb-leg-green"></span> Ventes Boutique</span>
+        </div>
+        <canvas id="perfChart" height="220"></canvas>
+      </div>
+
+      <!-- Transactions récentes -->
+      <div class="tdb-trans-card">
+        <h3 class="tdb-card-title">🕐 Mes Dernières Transactions</h3>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead><tr><th>Date</th><th>Objets</th><th>Montant Transaction</th><th>Commission</th></tr></thead>
+            <tbody id="tdbTransBody"></tbody>
+          </table>
+        </div>
+        <p class="dash-empty hidden" id="noTrans">Aucune transaction pour le moment.</p>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE : MON PROFIL ═══ -->
+    <div class="dp" id="page-mon-profil">
+      <a href="#" class="dp-back" data-back="tableau-de-bord">← Retour</a>
+      <h2 class="dp-title">Mon Profil</h2>
+      <p class="dp-subtitle">Renseignez vos informations personnelles, vos documents et les paramètres liés à votre compte.</p>
+
+      <div class="profil-grid">
+        <!-- Informations personnelles -->
+        <div class="profil-card">
+          <h3 class="profil-card-title">Informations personnelles</h3>
+          <div class="profil-avatar-wrap">
+            <div class="profil-avatar" id="profilAvatar" title="Cliquer pour changer la photo">
+              <span id="profilAvatarText">AU</span>
+              <img id="profilAvatarImg" class="profil-avatar-img" style="display:none" />
+              <div class="profil-avatar-overlay">📷</div>
+              <input type="file" id="profilAvatarInput" accept="image/*" style="display:none" />
+            </div>
+          </div>
+          <form class="profil-form" id="profilForm">
+            <div class="fg-row">
+              <div class="fg"><label for="profNom">Nom</label><input type="text" id="profNom" placeholder="Nom" /></div>
+              <div class="fg"><label for="profPrenom">Prénom</label><input type="text" id="profPrenom" placeholder="Prénom" /></div>
+            </div>
+            <div class="fg-row">
+              <div class="fg"><label for="profTel">Téléphone</label><input type="tel" id="profTel" placeholder="06 00 00 00 00" /></div>
+              <div class="fg"><label for="profDob">Date de naissance</label><input type="date" id="profDob" /></div>
+            </div>
+            <div class="fg-row">
+              <div class="fg">
+                <label for="profIban">IBAN</label>
+                <div class="profil-iban-wrap">
+                  <input type="text" id="profIban" placeholder="DAY" />
+                  <button type="button" class="profil-iban-copy" id="ibanCopy" title="Copier">📋</button>
+                </div>
+                <span class="profil-hint">IBAN RP, 2 à 6 caractères alphanumériques, espaces ignorés.</span>
+              </div>
+              <div class="fg"><label for="profUsername">Nom d'utilisateur</label><input type="text" id="profUsername" placeholder="admin" readonly /></div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Sécurité -->
+        <div class="profil-card">
+          <h3 class="profil-card-title" style="text-align:center">Sécurité</h3>
+          <p class="profil-sec-label">Changer le mot de passe</p>
+          <form class="profil-form" id="securityForm">
+            <div class="fg"><input type="password" id="secOld" placeholder="Ancien mot de passe" /></div>
+            <div class="fg"><input type="password" id="secNew" placeholder="Nouveau mot de passe" /></div>
+            <div class="fg"><input type="password" id="secConfirm" placeholder="Confirmer le nouveau mot de passe" /></div>
+            <p class="profil-hint">Conseil : minimum 8 caractères, mélangez lettres, chiffres et symboles.</p>
+            <div class="profil-sec-btns">
+              <button type="submit" class="btn btn-gold" style="font-size:.85rem;padding:8px 18px">Mettre à jour le mot de passe</button>
+              <button type="button" class="btn btn-outline" id="secResetBtn">Réinitialiser</button>
+            </div>
+          </form>
+
+          <div class="profil-statut">
+            <p class="profil-sec-label">Statut du compte</p>
+            <div class="profil-statut-grid">
+              <div><span class="profil-statut-lbl">Nom d'utilisateur</span><span class="profil-statut-val" id="statUsername">admin</span></div>
+              <div><span class="profil-statut-lbl">Membre depuis</span><span class="profil-statut-val" id="statSince">—</span></div>
+            </div>
+            <p class="profil-sec-label" style="margin-top:14px">Grades</p>
+            <div class="profil-grades" id="profilGrades"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Documents -->
+      <div class="profil-grid" style="margin-top:24px">
+        <div class="profil-card">
+          <h3 class="profil-card-title-gold">Carte d'identité</h3>
+          <div class="profil-doc-zone" id="docCni">
+            <p>Aucune carte d'identité importée pour le moment.</p>
+          </div>
+          <label class="profil-doc-btn">Sélectionner un fichier <input type="file" accept="image/*" id="fileCni" hidden /></label>
+        </div>
+        <div class="profil-card">
+          <h3 class="profil-card-title">Aperçu de la carte d'identité</h3>
+          <div class="profil-doc-preview" id="previewCni">
+            <p>Sélectionnez ou importez une pièce pour l'afficher ici en grand format.</p>
+          </div>
+        </div>
+      </div>
+      <div class="profil-grid" style="margin-top:24px">
+        <div class="profil-card">
+          <h3 class="profil-card-title-gold">Permis de conduire</h3>
+          <div class="profil-doc-zone" id="docPermis">
+            <p>Aucun permis importé pour le moment.</p>
+          </div>
+          <label class="profil-doc-btn">Sélectionner un fichier <input type="file" accept="image/*" id="filePermis" hidden /></label>
+        </div>
+        <div class="profil-card" style="visibility:hidden"></div>
+      </div>
+
+      <button class="auth-submit" style="margin-top:24px" id="saveProfile">Enregistrer les modifications</button>
+    </div>
+
+    <!-- ═══ PAGE : MES PAYES ═══ -->
+    <div class="dp" id="page-mes-payes">
+      <a href="#" class="dp-back" data-back="mon-profil">← Retour</a>
+      <div class="payes-banner">
+        <p class="payes-badge">P A W N S H O P</p>
+        <h2 class="payes-title">Mes Payes</h2>
+        <p class="payes-desc">Historique de vos payes reçues.</p>
+      </div>
+
+      <div class="payes-card">
+        <div class="payes-total-row">
+          <div class="payes-total"><span class="payes-total-ico">$</span><span class="payes-total-lbl">TOTAL</span><span class="payes-total-val" id="payesTotal">$0</span></div>
+          <div class="payes-filters">
+            <span class="payes-flbl">Semaine</span>
+            <button class="payes-fbtn active" data-pw="all">Toutes</button>
+            <button class="payes-fbtn" data-pw="s4">S4</button>
+            <button class="payes-fbtn" data-pw="s3">S3</button>
+            <button class="payes-fbtn" data-pw="s2">S2</button>
+            <button class="payes-fbtn" data-pw="s1">S1</button>
+          </div>
+        </div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead><tr><th class="th-gold">Date</th><th class="th-gold">Payeur</th><th class="th-gold">Montant</th></tr></thead>
+            <tbody id="payesBody"></tbody>
+          </table>
+        </div>
+        <p class="dash-empty-bordered" id="noPayes">Aucune paye n'a encore été enregistrée pour ce compte.</p>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE : DEMANDE DE CONTRAT ═══ -->
+    <div class="dp" id="page-demande-contrat">
+      <a href="#" class="dp-back" data-back="tableau-de-bord">← Retour</a>
+      <div class="rh-form-wrap">
+        <div class="rh-form-card">
+          <h2 class="rh-form-title">Demande de Contrat RH</h2>
+          <form class="profil-form" id="contratForm">
+            <div class="fg"><label for="ctNom">Nom</label><input type="text" id="ctNom" required /></div>
+            <div class="fg"><label for="ctPrenom">Prénom</label><input type="text" id="ctPrenom" required /></div>
+            <div class="fg"><label for="ctPseudo">Pseudo artiste</label><input type="text" id="ctPseudo" required /></div>
+            <div class="fg">
+              <label for="ctPoste">Poste de l'employé</label>
+              <select id="ctPoste" required>
+                <option value="">Sélectionner un poste</option>
+                <option>Vendeur</option>
+                <option>Acheteur</option>
+                <option>Manager</option>
+                <option>Responsable stock</option>
+                <option>Caissier</option>
+              </select>
+            </div>
+            <div class="fg"><label for="ctDate">Date de naissance</label><input type="date" id="ctDate" required /></div>
+            <button type="submit" class="auth-submit">Envoyer la demande</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE : CONTRATS EN COURS ═══ -->
+    <div class="dp" id="page-contrats-en-cours">
+      <a href="#" class="dp-back" data-back="demande-contrat">← Retour</a>
+      <h2 class="dp-title" style="text-align:center">Demande de Contrat en Cours</h2>
+      <div class="rh-status-grid">
+        <div class="rh-status-card">
+          <h3 class="rh-status-title">Demandes en cours</h3>
+          <div id="contratsEnCours"></div>
+          <p class="rh-status-empty" id="noContratsEC">Aucune demande pour le moment.</p>
+        </div>
+        <div class="rh-status-card">
+          <h3 class="rh-status-title">Demandes terminées</h3>
+          <div id="contratsTermines"></div>
+          <p class="rh-status-empty" id="noContratsTer">Aucune demande pour le moment.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE : DEMANDE DE LICENCIEMENT ═══ -->
+    <div class="dp" id="page-demande-licenciement">
+      <a href="#" class="dp-back" data-back="tableau-de-bord">← Retour</a>
+      <div class="rh-form-wrap">
+        <div class="rh-form-card">
+          <h2 class="rh-form-title">Demande de Licenciement</h2>
+          <form class="profil-form" id="licenciementForm">
+            <div class="fg"><label for="licNom">Nom</label><input type="text" id="licNom" required /></div>
+            <div class="fg"><label for="licPrenom">Prénom</label><input type="text" id="licPrenom" required /></div>
+            <div class="fg">
+              <label for="licPoste">Poste</label>
+              <select id="licPoste" required>
+                <option value="">Sélectionner un poste</option>
+                <option>Vendeur</option>
+                <option>Acheteur</option>
+                <option>Manager</option>
+                <option>Responsable stock</option>
+                <option>Caissier</option>
+              </select>
+            </div>
+            <div class="fg"><label for="licDateArr">Date d'arrivée</label><input type="date" id="licDateArr" required /></div>
+            <div class="fg"><label for="licRaison">Raison du licenciement</label><textarea id="licRaison" rows="5" required></textarea></div>
+            <button type="submit" class="auth-submit">Envoyer la demande</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE : LICENCIEMENTS EN COURS ═══ -->
+    <div class="dp" id="page-licenciements-en-cours">
+      <a href="#" class="dp-back" data-back="demande-licenciement">← Retour</a>
+      <h2 class="dp-title" style="text-align:center">Demande de Licenciement en Cours</h2>
+      <div class="rh-status-grid">
+        <div class="rh-status-card">
+          <h3 class="rh-status-title">Demandes en cours</h3>
+          <div id="licEnCours"></div>
+          <p class="rh-status-empty" id="noLicEC">Aucune demande pour le moment.</p>
+        </div>
+        <div class="rh-status-card">
+          <h3 class="rh-status-title">Demandes terminées</h3>
+          <div id="licTermines"></div>
+          <p class="rh-status-empty" id="noLicTer">Aucune demande pour le moment.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE : GRADE ═══ -->
+    <div class="dp" id="page-grade">
+      <a href="#" class="dp-back" data-back="tableau-de-bord">← Retour</a>
+      <h2 class="dp-title">Grades</h2>
+
+      <!-- Barre de recherche -->
+      <div class="cpt-search-wrap">
+        <span class="cpt-search-ico">🔍</span>
+        <input type="text" class="cpt-search" id="gradeSearch" placeholder="Rechercher..." />
+      </div>
+      <p class="dp-subtitle">Cette sous-partie regroupe les grades administratifs et métiers visibles dans la hiérarchie PawnShop. L'attribution pourra ensuite se faire depuis l'espace manager ou supérieur.</p>
+
+      <!-- Attribuer un grade -->
+      <div class="adm-card" style="margin-top:18px">
+        <div class="adm-card-header"><h3>Attribuer un grade</h3></div>
+        <form id="gradeForm" class="grd-form">
+          <div class="grd-row">
+            <div class="grd-col">
+              <label class="grd-label">Utilisateur ciblé</label>
+              <div class="grd-user-dropdown" id="gradeUserDropdown">
+                <input type="text" class="grd-input" id="gradeUserSearch" placeholder="Rechercher un utilisateur..." autocomplete="off" />
+                <input type="hidden" id="gradeUser" required />
+                <div class="grd-user-list" id="gradeUserList"></div>
+              </div>
+            </div>
+            <div class="grd-col grd-col-checks">
+              <label class="grd-label">Grades à attribuer</label>
+              <div class="grd-checks" id="gradeChecks">
+                <!-- Rempli par JS -->
+              </div>
+            </div>
+          </div>
+          <button type="submit" class="auth-submit" style="margin-top:18px">Mettre à jour les grades</button>
+        </form>
+      </div>
+
+      <!-- Permissions par grade -->
+      <div class="adm-card" style="margin-top:24px">
+        <div class="adm-card-header"><h3>Permissions par grade</h3></div>
+        <div class="grd-row">
+          <div class="grd-col">
+            <label class="grd-label">Grade ciblé</label>
+            <select class="grd-select" id="permGradeSelect"></select>
+          </div>
+          <div class="grd-col grd-col-checks">
+            <label class="grd-label">Permissions actives</label>
+            <div class="grd-checks" id="permChecks">
+              <!-- Rempli par JS -->
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+          <button type="button" class="auth-submit" id="permSaveBtn">💾 Sauvegarder les permissions</button>
+          <button type="button" class="btn btn-outline grd-reset-btn" id="permResetBtn">🔄 Réinitialiser</button>
+        </div>
+      </div>
+
+      <!-- Commission par grade -->
+      <div class="adm-card" style="margin-top:24px">
+        <div class="adm-card-header"><h3>Commission par grade</h3></div>
+        <p class="dp-subtitle" style="margin:0 0 14px">Définissez le taux de commission (%) pour chaque grade.</p>
+        <div class="grd-form">
+          <div id="commissionFields"></div>
+          <div style="display:flex;gap:12px;margin-top:18px;flex-wrap:wrap">
+            <button type="button" class="auth-submit" id="commSaveBtn">💾 Sauvegarder les commissions</button>
+            <button type="button" class="btn btn-outline grd-reset-btn" id="commResetBtn">🔄 Réinitialiser</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grades attribués (filtrés par recherche) -->
+      <div class="adm-card" style="margin-top:24px">
+        <div class="adm-card-header"><h3>Grades attribués</h3></div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead><tr><th>Utilisateur</th><th>Grade</th><th>Date</th><th>Action</th></tr></thead>
+            <tbody id="gradeBody"></tbody>
+          </table>
+        </div>
+        <p class="dash-empty hidden" id="noGrades">Aucun grade attribué.</p>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE : RENDEZ-VOUS ═══ -->
+    <div class="dp" id="page-rendez-vous">
+      <a href="#" class="dp-back" data-back="tableau-de-bord">← Retour</a>
+      <h2 class="dp-title">Rendez-vous</h2>
+      <p class="dp-subtitle">Consultez et gérez les demandes de rendez-vous reçues.</p>
+      <div class="adm-card">
+        <div class="adm-card-header">
+          <h3>Demandes reçues</h3>
+          <button class="btn btn-outline dash-clear-btn" id="clearRdv">Tout supprimer</button>
+          <button class="btn btn-outline" id="btnExportRdvCSV" style="font-size:.72rem;padding:6px 14px">Export CSV</button>
+        </div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead><tr><th>Prénom</th><th>Nom</th><th>Téléphone</th><th>Raison</th><th>Action</th></tr></thead>
+            <tbody id="rdvBody"></tbody>
+          </table>
+        </div>
+        <p class="dash-empty hidden" id="noRdv">Aucun rendez-vous en attente.</p>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE : RECRUTEMENT ═══ -->
+    <div class="dp" id="page-recrutement">
+      <a href="#" class="dp-back" data-back="tableau-de-bord">← Retour</a>
+      <h2 class="dp-title" style="text-align:center">RECRUTEMENT</h2>
+
+      <!-- Recherche -->
+      <div class="cpt-search-wrap">
+        <span class="cpt-search-ico">🔍</span>
+        <input type="text" class="cpt-search" id="recSearch" placeholder="Rechercher..." />
+      </div>
+
+      <p class="dp-subtitle" style="text-align:center">Consultez ici les candidatures envoyées depuis la page publique, puis marquez-les comme traitées une fois examinées.</p>
+      <div style="text-align:right;margin-bottom:10px"><button class="btn btn-outline" id="btnExportCandCSV" style="font-size:.72rem;padding:6px 14px">Export CSV</button></div>
+
+      <!-- Deux colonnes -->
+      <div class="rec-columns">
+        <div class="rec-col">
+          <h3 class="rec-col-title">DEMANDES EN ATTENTE</h3>
+          <div id="recPendingList"></div>
+          <p class="dash-empty hidden" id="noRecPending">Aucune demande pour le moment.</p>
+        </div>
+        <div class="rec-col">
+          <h3 class="rec-col-title">DEMANDES TRAITÉES</h3>
+          <div id="recDoneList"></div>
+          <p class="dash-empty hidden" id="noRecDone">Aucune demande pour le moment.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE : COMPTES ═══ -->
+    <div class="dp" id="page-comptes">
+      <a href="#" class="dp-back" data-back="tableau-de-bord">← Retour</a>
+      <h2 class="dp-title" style="text-align:center">COMPTES</h2>
+
+      <!-- Barre de recherche -->
+      <div class="cpt-search-wrap">
+        <span class="cpt-search-ico">🔍</span>
+        <input type="text" class="cpt-search" id="cptSearch" placeholder="Rechercher..." />
+      </div>
+      <p class="dp-subtitle" style="text-align:center">Supprimez ici les comptes des personnes qui ne font plus partie de l'entreprise. Votre compte actif ne peut pas être supprimé depuis cette vue.</p>
+
+      <!-- Supprimer un compte -->
+      <div class="adm-card">
+        <h3 class="cpt-card-title">Supprimer un compte</h3>
+        <label class="cpt-label">Compte ciblé</label>
+        <form class="cpt-del-form" id="cptDelForm">
+          <input type="text" class="cpt-input" id="cptDelUser" placeholder="Nom d'utilisateur" required />
+          <button type="submit" class="btn-cpt-delete">Supprimer le compte</button>
+        </form>
+      </div>
+
+      <!-- Comptes existants -->
+      <h3 class="cpt-section-title">Comptes existants</h3>
+      <div id="comptesCards"></div>
+      <p class="dash-empty hidden" id="noComptes">Aucun compte enregistré.</p>
+
+      <!-- Sauvegarde & Restauration -->
+      <h3 class="cpt-section-title" style="margin-top:40px">💾 Sauvegarde &amp; Restauration</h3>
+      <p class="dp-subtitle">Exportez toutes les données du site en JSON pour backup, ou importez un fichier JSON pour restaurer.</p>
+      <div class="cpt-backup-btns">
+        <button class="btn-backup btn-export" id="btnExport">💿 Exporter tout (.JSON)</button>
+        <button class="btn-backup btn-import" id="btnImportTrigger">📁 Importer (.JSON)</button>
+        <input type="file" id="btnImportFile" accept=".json" style="display:none" />
+      </div>
+    </div>
+
+    <!-- ═══ PAGE : MOT DE PASSE ═══ -->
+    <div class="dp" id="page-mdp">
+      <a href="#" class="dp-back" data-back="tableau-de-bord">← Retour</a>
+      <h2 class="dp-title" style="text-align:center">MOT DE PASSE</h2>
+      <p class="dp-subtitle" style="text-align:center">Gérez les demandes de réinitialisation et modifiez les mots de passe des utilisateurs.</p>
+
+      <!-- Modifier un mot de passe -->
+      <div class="adm-card">
+        <div class="adm-card-header"><h3>Modifier un mot de passe</h3></div>
+        <form id="mdpChangeForm" class="profil-form">
+          <div class="fg-row">
+            <div class="fg"><label for="mdpUser">Nom d'utilisateur</label><input type="text" id="mdpUser" placeholder="Nom d'utilisateur du compte" required /></div>
+            <div class="fg"><label for="mdpNew">Nouveau mot de passe</label><input type="text" id="mdpNew" placeholder="Nouveau mot de passe" required /></div>
+          </div>
+          <button type="submit" class="auth-submit">Modifier le mot de passe</button>
+        </form>
+      </div>
+
+      <!-- Demandes de réinitialisation -->
+      <div class="adm-card" style="margin-top:24px">
+        <div class="adm-card-header">
+          <h3>Demandes de réinitialisation</h3>
+          <button class="btn btn-outline dash-clear-btn" id="clearResets">Tout supprimer</button>
+        </div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead><tr><th>Date</th><th>Utilisateur</th><th>Précision</th><th></th></tr></thead>
+            <tbody id="resetsBody"></tbody>
+          </table>
+        </div>
+        <p class="dash-empty hidden" id="noResets">Aucune demande de réinitialisation.</p>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE : PAIES ═══ -->
+    <div class="dp" id="page-paies">
+      <a href="#" class="dp-back" data-back="tableau-de-bord">← Retour</a>
+      <h2 class="dp-title" style="text-align:center">PAIES</h2>
+      <p class="dp-subtitle" style="text-align:center">Ajoutez ici les paies des employés pour qu'elles remontent automatiquement dans leur espace personnel.</p>
+
+      <div class="adm-card">
+        <h3 class="cpt-card-title">Enregistrer une paie</h3>
+        <form id="paieForm" class="paie-adm-form">
+          <div class="paie-adm-row">
+            <div class="paie-adm-field">
+              <label class="cpt-label">Employé ciblé</label>
+              <input type="text" class="cpt-input" id="paieUser" placeholder="Nom d'utilisateur" required />
+            </div>
+            <div class="paie-adm-field">
+              <label class="cpt-label">Payeur</label>
+              <input type="text" class="cpt-input" id="paiePayeur" placeholder="Ex: Jaiden Spencer" required />
+            </div>
+            <div class="paie-adm-field">
+              <label class="cpt-label">Montant</label>
+              <input type="number" class="cpt-input" id="paieMontant" placeholder="10000" min="1" required />
+            </div>
+            <div class="paie-adm-field">
+              <label class="cpt-label">Date et heure</label>
+              <input type="datetime-local" class="cpt-input" id="paieDate" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-cpt-delete" style="background:linear-gradient(135deg,var(--gold),#b8972e);color:var(--dark);margin-top:14px">Enregistrer la paie</button>
+        </form>
+      </div>
+
+      <h3 class="cpt-section-title">Paies enregistrées</h3>
+      <div class="adm-card">
+        <div id="paiesAdmList"></div>
+        <p class="dash-empty" id="noPaiesAdm" style="display:block">Aucune paie enregistrée pour le moment.</p>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE : MES VENTES ═══ -->
+    <div class="dp" id="page-ventes">
+      <a href="#" class="dp-back" data-back="tableau-de-bord">← Retour</a>
+      <h2 class="dp-title">Mes ventes</h2>
+      <p class="dp-subtitle">Enregistrez une vente et consultez l'historique.</p>
+      <div class="adm-card">
+        <div class="adm-card-header"><h3>Nouvelle vente</h3></div>
+        <form class="profil-form" id="venteForm">
+          <div class="fg-row">
+            <div class="fg"><label for="venteNbObj">Nombre d'objets</label><input type="number" id="venteNbObj" placeholder="Ex: 2" min="1" required /></div>
+            <div class="fg"><label for="venteMontant">Montant total ($)</label><input type="number" id="venteMontant" placeholder="Ex: 500" min="1" required /></div>
+          </div>
+          <div class="fg"><label for="venteObjet">Objet vendu</label><input type="text" id="venteObjet" placeholder="Nom de l'objet vendu" required /></div>
+          <button type="submit" class="auth-submit">Enregistrer la vente</button>
+        </form>
+      </div>
+      <div class="adm-card" style="margin-top:24px">
+        <div class="adm-card-header">
+          <h3>Historique des ventes</h3>
+          <button class="btn btn-outline dash-clear-btn" id="clearVentes">Tout supprimer</button>
+          <button class="btn btn-outline" id="btnExportVentesCSV" style="font-size:.72rem;padding:6px 14px">Export CSV</button>
+        </div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead><tr><th>Date</th><th>Objet</th><th>Qté</th><th>Montant</th><th>Commission</th></tr></thead>
+            <tbody id="ventesBody"></tbody>
+          </table>
+        </div>
+        <p class="dash-empty hidden" id="noVentes">Aucune vente enregistrée.</p>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE : ADMIN AVIS ═══ -->
+    <div class="dp" id="page-admin-avis">
+      <a href="#" class="dp-back" data-back="tableau-de-bord">← Retour</a>
+      <h2 class="dp-title">Gestion des avis</h2>
+
+      <div class="cpt-search-wrap">
+        <span class="cpt-search-ico">🔍</span>
+        <input type="text" class="cpt-search" id="admAvisSearch" placeholder="Rechercher un avis..." />
+      </div>
+      <p class="dp-subtitle">Modérez les avis clients. Supprimez les avis offensants ou inappropriés.</p>
+
+      <div class="adm-card" style="margin-top:18px">
+        <div class="adm-card-header">
+          <h3>Tous les avis</h3>
+          <button class="btn btn-outline dash-clear-btn" id="clearAllAvis">Tout supprimer</button>
+          <button class="btn btn-outline" id="btnExportAvisCSV" style="font-size:.72rem;padding:6px 14px">Export CSV</button>
+        </div>
+        <div id="admAvisList"></div>
+        <p class="dash-empty hidden" id="noAdmAvis">Aucun avis pour le moment.</p>
+      </div>
+    </div>
+
+    <!-- ═══ PAGE : ADMIN CATALOGUE ═══ -->
+    <div class="dp" id="page-admin-catalogue">
+      <a href="#" class="dp-back" data-back="tableau-de-bord">← Retour</a>
+      <h2 class="dp-title">Gestion du catalogue</h2>
+
+      <!-- Gestion des catégories (admin) -->
+      <div class="profil-card" id="catAdminPanel" style="margin-bottom:32px;">
+        <h3 class="profil-card-title-gold">Gestion des catégories</h3>
+        <label for="catInputDash" style="font-weight:600;">Créer une catégorie :</label>
+        <div style="display:flex;gap:10px;margin-bottom:10px;align-items:center;">
+          <input type="text" id="catInputDash" placeholder="Nouvelle catégorie..." style="flex:1;min-width:0;background:var(--dark-4);color:var(--white);border:1.5px solid var(--glass-border);border-radius:var(--radius-lg);padding:14px 18px;font-size:1rem;box-shadow:none;outline:none;transition:all .2s;" onfocus="this.style.borderColor='var(--gold)'" onblur="this.style.borderColor='var(--glass-border)'" />
+          <button id="addCatBtnDash" class="btn btn-gold" type="button">Ajouter</button>
+        </div>
+        <div id="catListDash"></div>
+      </div>
+
+      <div class="cpt-search-wrap">
+        <span class="cpt-search-ico">🔍</span>
+        <input type="text" class="cpt-search" id="admCatSearch" placeholder="Rechercher un article..." />
+      </div>
+      <p class="dp-subtitle">Ajoutez, modifiez ou supprimez des articles du catalogue.</p>
+
+      <!-- Ajouter un article -->
+      <div class="adm-card" style="margin-top:18px">
+        <div class="adm-card-header"><h3>Ajouter un article</h3></div>
+        <form id="admCatForm" class="grd-form">
+          <div class="grd-row">
+            <div class="grd-col"><label class="grd-label">Emoji</label><input type="text" class="grd-input" id="catEmoji" placeholder="Ex: 💍" /></div>
+            <div class="grd-col"><label class="grd-label">Titre</label><input type="text" class="grd-input" id="catTitre" placeholder="Ex: Bague en or" required /></div>
+          </div>
+          <div style="margin-top:14px">
+            <label class="grd-label">Image (ou laisser vide pour emoji)</label>
+            <div class="cat-upload-zone" id="catUploadZone">
+              <input type="file" id="catImage" accept="image/*" style="display:none" />
+              <div class="cat-upload-placeholder" id="catUploadPlaceholder">
+                <span style="font-size:28px">📁</span>
+                <span>Cliquer ou glisser une image ici</span>
+              </div>
+              <img id="catImagePreview" class="cat-upload-preview" style="display:none" />
+              <button type="button" class="cat-upload-remove" id="catImageRemove" style="display:none">&times;</button>
+            </div>
+          </div>
+          <div class="grd-row" style="margin-top:14px">
+            <div class="grd-col">
+              <label class="grd-label">Catégorie</label>
+              <select class="grd-select" id="catCategorie" required>
+                <option value="bijoux">Bijoux</option>
+                <option value="montres">Montres</option>
+                <option value="electronique">Électronique</option>
+                <option value="instruments">Instruments</option>
+                <option value="collection">Collection</option>
+              </select>
+            </div>
+            <div class="grd-col"><label class="grd-label">Prix ($)</label><input type="number" class="grd-input" id="catPrix" placeholder="Ex: 500" min="1" required /></div>
+          </div>
+          <div class="grd-row" style="margin-top:14px">
+            <div class="grd-col">
+              <label class="grd-label">Statut</label>
+              <select class="grd-select" id="catStatut" required>
+                <option value="dispo">Disponible</option>
+                <option value="vendu">Indisponible</option>
+              </select>
+            </div>
+          </div>
+          <div style="margin-top:14px">
+            <label class="grd-label">Description</label>
+            <textarea class="grd-input" id="catDesc" rows="3" placeholder="Description de l'article..." required style="resize:vertical"></textarea>
+          </div>
+          <button type="submit" class="auth-submit" style="margin-top:18px">Ajouter l'article</button>
+        </form>
+      </div>
+
+      <!-- Articles existants -->
+      <div class="adm-card" style="margin-top:24px">
+        <div class="adm-card-header">
+          <h3>Articles du catalogue</h3>
+          <span class="cpt-badge" id="admCatCount">0 articles</span>
+        </div>
+        <div id="admCatList"></div>
+        <p class="dash-empty hidden" id="noAdmCat">Aucun article dans le catalogue.</p>
+      </div>
+    </div>
+
+    <!-- ═══ STOCK ═══ -->
+    <div class="dp" id="page-admin-stock">
+      <a href="#" class="dp-back" data-back="tableau-de-bord">← Retour</a>
+      <h2 class="dp-title">Gestion du stock</h2>
+
+      <p class="dp-subtitle">Vue d'ensemble des entrées et sorties de stock.</p>
+
+      <!-- Stats stock -->
+      <div class="stock-stats">
+        <div class="stock-stat-card">
+          <span class="stock-stat-value" id="stockTotal">0</span>
+          <span class="stock-stat-label">Articles en stock</span>
+        </div>
+        <div class="stock-stat-card">
+          <span class="stock-stat-value" id="stockEntrees">0</span>
+          <span class="stock-stat-label">Entrées</span>
+        </div>
+        <div class="stock-stat-card">
+          <span class="stock-stat-value" id="stockSorties">0</span>
+          <span class="stock-stat-label">Sorties</span>
+        </div>
+        <div class="stock-stat-card">
+          <span class="stock-stat-value" id="stockValeur">$0</span>
+          <span class="stock-stat-label">Valeur totale</span>
+        </div>
+      </div>
+
+      <!-- Enregistrer un mouvement -->
+      <div class="adm-card" style="margin-top:24px">
+        <div class="adm-card-header"><h3>Enregistrer un mouvement</h3></div>
+        <form id="stockMvtForm" class="grd-form">
+          <div class="grd-row">
+            <div class="grd-col">
+              <label class="grd-label">Type</label>
+              <select class="grd-select" id="stockType" required>
+                <option value="entree">📥 Entrée</option>
+                <option value="sortie">📤 Sortie</option>
+              </select>
+            </div>
+            <div class="grd-col"><label class="grd-label">Article</label><input type="text" class="grd-input" id="stockArticle" placeholder="Nom de l'article" required /></div>
+          </div>
+          <div class="grd-row" style="margin-top:14px">
+            <div class="grd-col"><label class="grd-label">Quantité</label><input type="number" class="grd-input" id="stockQte" placeholder="Ex: 5" min="1" required /></div>
+            <div class="grd-col"><label class="grd-label">Responsable</label><input type="text" class="grd-input" id="stockResp" placeholder="Nom du responsable" required /></div>
+          </div>
+          <div style="margin-top:14px">
+            <label class="grd-label">Motif (optionnel)</label>
+            <input type="text" class="grd-input" id="stockMotif" placeholder="Ex: Réapprovisionnement, Vente, etc." />
+          </div>
+          <button type="submit" class="auth-submit" style="margin-top:18px">Enregistrer</button>
+        </form>
+      </div>
+
+      <!-- Historique des mouvements -->
+      <div class="adm-card" style="margin-top:24px">
+        <div class="adm-card-header">
+          <h3>Historique des mouvements</h3>
+          <button class="btn btn-outline dash-clear-btn" id="clearStock">Tout supprimer</button>
+          <button class="btn btn-outline" id="btnExportStockCSV" style="font-size:.72rem;padding:6px 14px">Export CSV</button>
+        </div>
+        <div class="cpt-search-wrap" style="margin-bottom:14px">
+          <span class="cpt-search-ico">🔍</span>
+          <input type="text" class="cpt-search" id="stockSearch" placeholder="Rechercher..." />
+        </div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead><tr><th>Date</th><th>Type</th><th>Article</th><th>Qté</th><th>Responsable</th><th>Motif</th><th></th></tr></thead>
+            <tbody id="stockBody"></tbody>
+          </table>
+        </div>
+        <p class="dash-empty hidden" id="noStock">Aucun mouvement enregistré.</p>
+      </div>
+    </div>
+
+    <!-- ═══ JOURNAL D'ACTIVITÉ ═══ -->
+    <div class="dp" id="page-admin-journal">
+      <a href="#" class="dp-back" data-back="tableau-de-bord">← Retour</a>
+      <h2 class="dp-title">Journal d'activité</h2>
+      <p class="dp-subtitle">Historique des actions effectuées sur le dashboard.</p>
+      <div class="adm-card">
+        <div class="adm-card-header">
+          <h3>Dernières actions</h3>
+          <button class="btn btn-outline dash-clear-btn" id="clearAuditLog">Tout supprimer</button>
+        </div>
+        <div class="dash-table-wrap">
+          <table class="dash-table">
+            <thead><tr><th>Date</th><th>Utilisateur</th><th>Action</th></tr></thead>
+            <tbody id="auditLogBody"></tbody>
+          </table>
+        </div>
+        <p class="dash-empty hidden" id="noAuditLog">Aucune action enregistrée.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── Toast ── -->
+  <div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

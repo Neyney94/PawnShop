@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>\n  <link rel="icon" type="image/x-icon" href="image/favicon.ico" />\n  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawnShop | South Park</title>
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <noscript><div class="noscript-msg">Ce site nécessite JavaScript pour fonctionner. Veuillez l'activer dans votre navigateur.</div></noscript>
+
+  <!-- ── NAVBAR ── -->
+  <header class="navbar scrolled" id="navbar">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="navbar-brand">
+      <img src="image/logo_pawn_shop-removebg-preview.png" alt="PawnShop" class="navbar-logo" />
+      <span class="nb-title">PawnShop</span>
+    </a>
+  </header>
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link">Accueil</a>
+      <a href="catalogue.html" class="sidebar-link active">Catalogue</a>
+      <a href="avis.html" class="sidebar-link">Avis</a>
+      <a href="recrutement.html" class="sidebar-link">Recrutement</a>
+      <a href="contact.html" class="sidebar-link">Contact</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <p class="sb-label">Personnel</p>
+      <a href="personnel.html" class="sb-connexion">Connexion</a>
+      <button class="sb-btn" onclick="location.href='personnel.html'">Se connecter</button>
+      <img src="image/logo_pawn_shop-removebg-preview.png" alt="PawnShop" class="sb-logo" />
+    </div>
+  </aside>
+
+  <main>
+    <!-- ── CATALOGUE ── -->
+    <section class="section page-top" id="catalogue">
+      <div class="container">
+        <div class="section-header">
+          <h2 style="margin-bottom: 18px;">Catalogue</h2>
+          <p style="margin-bottom: 22px;">Tous nos articles sont contrôlés, authentifiés et prêts à partir.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 18px; margin-bottom: 10px;">
+          <div class="search-bar" style="margin-bottom: 0;">
+            <input type="text" id="searchInput" placeholder="Rechercher un article…" />
+            <button id="searchClear" class="search-clear" title="Effacer">✕</button>
+          </div>
+          <div class="filters" id="filters">
+            <button class="filter-btn active" data-filter="tous">Tous</button>
+            <button class="filter-btn" data-filter="bijoux">Bijoux</button>
+            <button class="filter-btn" data-filter="montres">Montres</button>
+            <button class="filter-btn" data-filter="electronique">Électronique</button>
+            <button class="filter-btn" data-filter="instruments">Instruments</button>
+            <button class="filter-btn" data-filter="collection">Collection</button>
+          </div>
+          <div class="sort-bar" style="margin-top: 0; align-self: center;">
+            <label for="sortSelect">Trier par :</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="defaut">Par défaut</option>
+              <option value="prix-asc">Prix croissant</option>
+              <option value="prix-desc">Prix décroissant</option>
+              <option value="nom-az">Nom A-Z</option>
+              <option value="nom-za">Nom Z-A</option>
+            </select>
+          </div>
+        </div>
+        <div class="catalogue-grid" id="catalogueGrid"></div>
+        <p class="no-result hidden" id="noResult">Aucun article ne correspond à votre recherche.</p>
+      </div>
+    </section>
+
+    <!-- ── MODAL ── -->
+    <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="Détails de l'article">
+      <div class="modal">
+        <button class="modal-close" id="modalClose">✕</button>
+        <div class="modal-img-wrap"><span id="modalImg"></span><span class="modal-badge" id="modalBadge"></span></div>
+        <div class="modal-body">
+          <span class="modal-category" id="modalCategory"></span>
+          <h3 id="modalTitle"></h3>
+          <p id="modalDesc"></p>
+          <div class="modal-meta"><span id="modalEtat"></span><span id="modalRef"></span></div>
+          <div class="modal-price" id="modalPrice"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── TOAST ── -->
+    <div class="toast" id="toast"><span id="toastMsg"></span></div>
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <p class="footer-label">P A W N S H O P</p>
+    <p class="footer-copy">© 2026 PawnShop | South Park. Tous droits réservés.</p>
+    <div class="footer-legal">
+      <a href="confidentialite.html">Politique de confidentialité</a>
+      <span>|</span>
+      <a href="mentions.html">Mentions légales</a>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <link rel="icon" type="image/x-icon" href="image/favicon.ico" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawnShop | South Park</title>
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <noscript><div class="noscript-msg">Ce site nécessite JavaScript pour fonctionner. Veuillez l'activer dans votre navigateur.</div></noscript>
+
+  <!-- ── NAVBAR ── -->
+  <header class="navbar scrolled" id="navbar">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="navbar-brand">
+      <img src="image/logo_pawn_shop-removebg-preview.png" alt="PawnShop" class="navbar-logo" />
+      <span class="nb-title">PawnShop</span>
+    </a>
+  </header>
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link">Accueil</a>
+      <a href="catalogue.html" class="sidebar-link">Catalogue</a>
+      <a href="avis.html" class="sidebar-link">Avis</a>
+      <a href="recrutement.html" class="sidebar-link active">Recrutement</a>
+      <a href="contact.html" class="sidebar-link">Contact</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <p class="sb-label">Personnel</p>
+      <a href="personnel.html" class="sb-connexion">Connexion</a>
+      <button class="sb-btn" onclick="location.href='personnel.html'">Se connecter</button>
+      <img src="image/logo_pawn_shop-removebg-preview.png" alt="PawnShop" class="sb-logo" />
+    </div>
+  </aside>
+
+  <main>
+    <!-- ── RECRUTEMENT ── -->
+    <section class="section page-top" id="recrutement">
+      <div class="container recrutement-wrap">
+        <div class="section-header">
+          <p class="recrutement-badge">P A W N S H O P</p>
+          <p>Envoyez votre candidature pour rejoindre l'équipe PawnShop. Les demandes arrivent directement dans l'administration.</p>
+        </div>
+
+        <form class="form recrutement-form" id="recrutementForm" novalidate>
+          <div class="fg">
+            <label for="recNomPrenom">Nom & Prénom</label>
+            <input type="text" id="recNomPrenom" placeholder="Ex : Dayron Mendoza" required />
+          </div>
+          <div class="fg-row">
+            <div class="fg">
+              <label for="recDateNaissance">Date de naissance</label>
+              <input type="date" id="recDateNaissance" required />
+            </div>
+            <div class="fg">
+              <label for="recTelephone">N° de téléphone</label>
+              <input type="tel" id="recTelephone" placeholder="Ex : 555-5555" required />
+            </div>
+          </div>
+          <div class="fg">
+            <label for="recDisponibilites">Vos disponibilités détaillées pour travailler</label>
+            <textarea id="recDisponibilites" rows="4" placeholder="Ex : Lundi au vendredi, 9h-18h" required></textarea>
+          </div>
+          <div class="fg">
+            <label for="recPresentation">Votre présentation</label>
+            <textarea id="recPresentation" rows="4" placeholder="Présentez-vous brièvement" required></textarea>
+          </div>
+          <div class="fg">
+            <label for="recMotivations">Vos motivations</label>
+            <textarea id="recMotivations" rows="4" placeholder="Pourquoi souhaitez-vous rejoindre PawnShop ?" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold full-w">Envoyer la candidature</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── Toast ── -->
+  <div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <p class="footer-label">P A W N S H O P</p>
+    <p class="footer-copy">© 2026 PawnShop. Tous droits réservés.</p>
+    <div class="footer-legal">
+      <a href="confidentialite.html">Politique de confidentialité</a>
+      <span>|</span>
+      <a href="mentions.html">Mentions légales</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

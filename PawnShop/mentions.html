@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>\n  <link rel="icon" type="image/x-icon" href="image/favicon.ico" />\n  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawnShop | South Park</title>
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <noscript><div class="noscript-msg">Ce site nécessite JavaScript pour fonctionner. Veuillez l'activer dans votre navigateur.</div></noscript>
+
+  <!-- ── NAVBAR ── -->
+  <header class="navbar" id="navbar">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="#" class="navbar-brand">
+      <img src="image/logo_pawn_shop-removebg-preview.png" alt="PawnShop" class="navbar-logo" />
+      <span class="nb-title">PawnShop</span>
+    </a>
+  </header>
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link">Accueil</a>
+      <a href="catalogue.html" class="sidebar-link">Catalogue</a>
+      <a href="avis.html" class="sidebar-link">Avis</a>
+      <a href="recrutement.html" class="sidebar-link">Recrutement</a>
+      <a href="contact.html" class="sidebar-link">Contact</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <p class="sb-label">Personnel</p>
+      <a href="personnel.html" class="sb-connexion">Connexion</a>
+      <button class="sb-btn" onclick="location.href='personnel.html'">Se connecter</button>
+      <img src="image/logo_pawn_shop-removebg-preview.png" alt="PawnShop" class="sb-logo" />
+    </div>
+  </aside>
+
+  <main>
+    <section class="priv-page">
+      <div class="priv-container">
+        <p class="priv-date" style="margin-bottom:6px">P A W N S H O P</p>
+        <h1 class="priv-title">Mentions légales</h1>
+
+        <!-- 1. Éditeur du site -->
+        <div class="priv-section open">
+          <button class="priv-header" type="button">
+            <span><span class="priv-icon">!</span> Éditeur du site</span>
+            <span class="priv-arrow">^</span>
+          </button>
+          <div class="priv-body">
+            <p>Ce site est édité à titre personnel par :<br>
+            <strong>Pseudo</strong> : 2society<br>
+            <strong>ID Discord</strong> : 804587089821310720<br>
+            Responsable de la publication : 2society</p>
+          </div>
+        </div>
+
+        <!-- 2. Hébergement -->
+        <div class="priv-section open">
+          <button class="priv-header" type="button">
+            <span><span class="priv-icon">!</span> Hébergement</span>
+            <span class="priv-arrow">^</span>
+          </button>
+          <div class="priv-body">
+            <p>Le site est hébergé à titre personnel par l'éditeur, à son domicile.<br>
+            Pour toute demande, contactez l'éditeur via Discord.</p>
+          </div>
+        </div>
+
+        <!-- 3. Propriété intellectuelle -->
+        <div class="priv-section open">
+          <button class="priv-header" type="button">
+            <span><span class="priv-icon">!</span> Propriété intellectuelle</span>
+            <span class="priv-arrow">^</span>
+          </button>
+          <div class="priv-body">
+            <p>L'ensemble des éléments du site (textes, images, logos, etc.) sont la propriété de leurs auteurs respectifs ou utilisés avec autorisation dans le cadre du serveur GTA RP. Toute reproduction ou utilisation sans autorisation est interdite.</p>
+          </div>
+        </div>
+
+        <!-- 4. Données personnelles -->
+        <div class="priv-section open">
+          <button class="priv-header" type="button">
+            <span><span class="priv-icon">!</span> Données personnelles</span>
+            <span class="priv-arrow">^</span>
+          </button>
+          <div class="priv-body">
+            <p>Ce site ne collecte que des données fictives dans le cadre du jeu de rôle GTA RP. Pour plus d'informations, consultez la <a href="confidentialite.html" style="color:var(--gold);text-decoration:underline">politique de confidentialité</a>.</p>
+          </div>
+        </div>
+
+        <!-- 5. Limitation de responsabilité -->
+        <div class="priv-section open">
+          <button class="priv-header" type="button">
+            <span><span class="priv-icon">!</span> Limitation de responsabilité</span>
+            <span class="priv-arrow">^</span>
+          </button>
+          <div class="priv-body">
+            <p>L'éditeur ne saurait être tenu responsable des dommages directs ou indirects liés à l'utilisation du site ou des services proposés.</p>
+          </div>
+        </div>
+
+        <!-- 6. Utilisation du site -->
+        <div class="priv-section open">
+          <button class="priv-header" type="button">
+            <span><span class="priv-icon">!</span> Utilisation du site</span>
+            <span class="priv-arrow">^</span>
+          </button>
+          <div class="priv-body">
+            <p>Ce site est destiné exclusivement à la communauté GTA Roleplay (RP). Toutes les informations collectées sont fictives et utilisées uniquement dans le cadre du jeu de rôle. Aucune donnée réelle n'est demandée ni stockée.</p>
+          </div>
+        </div>
+
+        <!-- 7. Modifications -->
+        <div class="priv-section open">
+          <button class="priv-header" type="button">
+            <span><span class="priv-icon">!</span> Modifications</span>
+            <span class="priv-arrow">^</span>
+          </button>
+          <div class="priv-body">
+            <p>L'éditeur se réserve le droit de modifier ces mentions légales à tout moment. Les utilisateurs seront informés des changements importants via le site ou le serveur Discord.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Toast -->
+      <div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+      <footer class="footer" style="position:relative;margin-top:60px">
+        <p class="footer-label">P A W N S H O P</p>
+        <p class="footer-copy">© 2026 PawnShop. Tous droits réservés.</p>
+        <div class="footer-legal">
+          <a href="confidentialite.html">Politique de confidentialité</a>
+          <span>|</span>
+          <a href="mentions.html">Mentions légales</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

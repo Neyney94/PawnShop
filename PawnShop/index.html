@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>\n  <link rel="icon" type="image/x-icon" href="image/favicon.ico" />\n  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawnShop | South Park</title>
+  
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <noscript><div class="noscript-msg">Ce site nécessite JavaScript pour fonctionner. Veuillez l'activer dans votre navigateur.</div></noscript>
+
+  <!-- ── NAVBAR ── -->
+  <header class="navbar" id="navbar">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="#" class="navbar-brand">
+      <img src="image/logo_pawn_shop-removebg-preview.png" alt="PawnShop" class="navbar-logo" />
+      <span class="nb-title">PawnShop</span>
+    </a>
+  </header>
+
+  <!-- ── SIDEBAR (s'ouvre au clic hamburger) ── -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link active">Accueil</a>
+      <a href="catalogue.html" class="sidebar-link">Catalogue</a>
+      <a href="avis.html" class="sidebar-link">Avis</a>
+      <a href="recrutement.html" class="sidebar-link">Recrutement</a>
+      <a href="contact.html" class="sidebar-link">Contact</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <p class="sb-label">Personnel</p>
+      <a href="personnel.html" class="sb-connexion">Connexion</a>
+      <button class="sb-btn" onclick="location.href='personnel.html'">Se connecter</button>
+      <img src="image/logo_pawn_shop-removebg-preview.png" alt="PawnShop" class="sb-logo" />
+    </div>
+  </aside>
+
+  <!-- ── HERO ── -->
+  <main>
+    <section class="hero" id="accueil">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <p class="hero-location">C O M P T O N</p>
+        <h1 class="hero-title">PAWN<span class="hero-title-sep"></span>SHOP</h1>
+        <div class="hero-rule"><span></span><span></span></div>
+        <p class="hero-sub">Achetez, vendez et faites racheter vos objets de valeur aux quatre coins de Compton.</p>
+        <div class="hero-cta">
+          <a href="catalogue.html" class="btn btn-outline">Voir le catalogue</a>
+          <button class="btn btn-gold" id="rdvBtn">Prendre rendez-vous</button>
+          <a href="contact.html" class="btn btn-outline">Nous contacter</a>
+        </div>
+      </div>
+
+      <!-- Toast -->
+      <div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+      <!-- ── MODAL RDV ── -->
+      <div class="rdv-overlay" id="rdvOverlay" role="dialog" aria-modal="true" aria-label="Rendez-vous">
+        <div class="rdv-modal">
+          <button class="rdv-close" id="rdvClose">✕</button>
+          <span class="rdv-badge">PawnShop</span>
+          <h2 class="rdv-title">Rendez-Vous</h2>
+          <p class="rdv-desc">Envoyez une demande de rendez-vous à l'équipe PawnShop.</p>
+          <form class="rdv-form" id="rdvForm" novalidate>
+            <div class="rdv-row">
+              <div class="fg"><label for="rdvPrenom">Prénom</label><input type="text" id="rdvPrenom" placeholder="Ex: Dayron" required /></div>
+              <div class="fg"><label for="rdvNom">Nom</label><input type="text" id="rdvNom" placeholder="Ex: Mendoza" required /></div>
+            </div>
+            <div class="fg"><label for="rdvTel">Numéro de téléphone</label><input type="tel" id="rdvTel" placeholder="Ex: 555-5555" required /></div>
+            <div class="fg"><label for="rdvRaison">Raison du rendez-vous</label><textarea id="rdvRaison" rows="4" placeholder="Expliquez brièvement votre demande" required></textarea></div>
+            <button type="submit" class="btn btn-gold full-w rdv-submit">Envoyer la demande</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Footer intégré dans le hero -->
+      <footer class="footer">
+        <p class="footer-label">P A W N S H O P&ensp;—&ensp;C O M P T O N</p>
+        <p class="footer-copy">© 2026 PawnShop. Tous droits réservés.</p>
+        <div class="footer-legal">
+          <a href="confidentialite.html">Politique de confidentialité</a>
+          <span>|</span>
+          <a href="mentions.html">Mentions légales</a>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

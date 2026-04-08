@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <link rel="icon" type="image/x-icon" href="image/favicon.ico" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawnShop | South Park</title>
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <noscript><div class="noscript-msg">Ce site nécessite JavaScript pour fonctionner. Veuillez l'activer dans votre navigateur.</div></noscript>
+
+  <!-- ── NAVBAR ── -->
+  <header class="navbar scrolled" id="navbar">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="navbar-brand">
+      <img src="image/logo_pawn_shop-removebg-preview.png" alt="PawnShop" class="navbar-logo" />
+      <span class="nb-title">PawnShop</span>
+    </a>
+  </header>
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link">Accueil</a>
+      <a href="catalogue.html" class="sidebar-link">Catalogue</a>
+      <a href="avis.html" class="sidebar-link">Avis</a>
+      <a href="recrutement.html" class="sidebar-link">Recrutement</a>
+      <a href="contact.html" class="sidebar-link active">Contact</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <p class="sb-label">Personnel</p>
+      <a href="personnel.html" class="sb-connexion">Connexion</a>
+      <button class="sb-btn" onclick="location.href='personnel.html'">Se connecter</button>
+      <img src="image/logo_pawn_shop-removebg-preview.png" alt="PawnShop" class="sb-logo" />
+    </div>
+  </aside>
+
+  <main>
+    <!-- ── DIRECTION ── -->
+    <section class="section page-top" style="padding-bottom:0">
+      <div class="container">
+        <p class="dir-label">DIRECTION PAWNSHOP</p>
+        <h2 class="dir-title">CONTACT</h2>
+        <p class="dir-sub">Nous sommes à votre écoute pour toute question.</p>
+        <div class="dir-grid" id="dirGrid"></div>
+        <p class="dash-empty hidden" id="noDir" style="margin-top:20px">Aucun membre de la direction n'a encore renseigné son profil.</p>
+      </div>
+    </section>
+
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <p class="footer-label">P A W N S H O P</p>
+    <p class="footer-copy">© 2026 PawnShop. Tous droits réservés.</p>
+    <div class="footer-legal">
+      <a href="confidentialite.html">Politique de confidentialité</a>
+      <span>|</span>
+      <a href="mentions.html">Mentions légales</a>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

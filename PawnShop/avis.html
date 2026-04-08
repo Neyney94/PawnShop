@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <link rel="icon" type="image/x-icon" href="image/favicon.ico" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PawnShop | South Park</title>
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <noscript><div class="noscript-msg">Ce site nécessite JavaScript pour fonctionner. Veuillez l'activer dans votre navigateur.</div></noscript>
+
+  <!-- ── NAVBAR ── -->
+  <header class="navbar scrolled" id="navbar">
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <a href="index.html" class="navbar-brand">
+      <img src="image/logo_pawn_shop-removebg-preview.png" alt="PawnShop" class="navbar-logo" />
+      <span class="nb-title">PawnShop</span>
+    </a>
+  </header>
+
+  <!-- ── SIDEBAR ── -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <aside class="sidebar" id="sidebar">
+    <nav class="sidebar-nav">
+      <a href="index.html" class="sidebar-link">Accueil</a>
+      <a href="catalogue.html" class="sidebar-link">Catalogue</a>
+      <a href="avis.html" class="sidebar-link active">Avis</a>
+      <a href="recrutement.html" class="sidebar-link">Recrutement</a>
+      <a href="contact.html" class="sidebar-link">Contact</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <p class="sb-label">Personnel</p>
+      <a href="personnel.html" class="sb-connexion">Connexion</a>
+      <button class="sb-btn" onclick="location.href='personnel.html'">Se connecter</button>
+      <img src="image/logo_pawn_shop-removebg-preview.png" alt="PawnShop" class="sb-logo" />
+    </div>
+  </aside>
+
+  <main>
+    <!-- ── BANNER AVIS ── -->
+    <section class="avis-banner">
+      <div class="avis-banner-bg"></div>
+      <div class="avis-banner-content">
+        <h1>Avis</h1>
+        <p>Rejoignez <span id="avisCount">0</span> clients satisfaits et partagez votre expérience</p>
+      </div>
+    </section>
+
+    <!-- ── NOTE GLOBALE + RÉPARTITION ── -->
+    <section class="section" id="avisStats">
+      <div class="container avis-stats-grid">
+        <div class="avis-card avis-note-card">
+          <div class="avis-card-header"><span class="avis-ico">👤</span><strong>Note globale</strong></div>
+          <div class="avis-note-big"><span id="avisAvg">0</span><span class="avis-note-sub">/5</span></div>
+          <div class="avis-stars-display" id="avisStarsGlobal"></div>
+          <p class="avis-based">BASÉ SUR <span id="avisTotal">0</span> AVIS</p>
+        </div>
+        <div class="avis-card avis-repartition-card">
+          <div class="avis-card-header"><span class="avis-ico">👍</span><strong>Répartition des notes</strong></div>
+          <div class="avis-bars" id="avisBars"></div>
+        </div>
+      </div>
+
+      <div class="avis-cta-wrap">
+        <button class="btn btn-outline avis-write-btn" id="avisWriteBtn">Écrire un avis</button>
+      </div>
+    </section>
+
+    <!-- ── LISTE DES AVIS ── -->
+    <section class="section" id="avisListe">
+      <div class="container">
+        <div class="avis-grid" id="avisGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ── MODAL ÉCRIRE UN AVIS ── -->
+  <div class="avis-overlay" id="avisOverlay" role="dialog" aria-modal="true" aria-label="Laisser un avis">
+    <div class="avis-modal">
+      <h3 class="avis-modal-title">Partager votre expérience</h3>
+      <form class="avis-form" id="avisForm" novalidate>
+        <div class="fg-row">
+          <div class="fg"><label for="avisPrenom">Prénom</label><input type="text" id="avisPrenom" required /></div>
+          <div class="fg"><label for="avisNom">Nom</label><input type="text" id="avisNom" required /></div>
+        </div>
+        <div class="fg">
+          <label>Note</label>
+          <div class="avis-star-picker" id="avisStarPicker">
+            <span class="avis-star" data-v="1">★</span>
+            <span class="avis-star" data-v="2">★</span>
+            <span class="avis-star" data-v="3">★</span>
+            <span class="avis-star" data-v="4">★</span>
+            <span class="avis-star" data-v="5">★</span>
+          </div>
+        </div>
+        <div class="fg"><label for="avisMessage">Votre message</label><textarea id="avisMessage" rows="4" required></textarea></div>
+        <div class="avis-form-actions">
+          <button type="button" class="btn btn-outline avis-cancel" id="avisCancel">Annuler</button>
+          <button type="submit" class="btn btn-gold">Envoyer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ── Toast ── -->
+  <div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+  <!-- ── FOOTER ── -->
+  <footer class="footer">
+    <p class="footer-label">P A W N S H O P</p>
+    <p class="footer-copy">© 2026 PawnShop. Tous droits réservés.</p>
+    <div class="footer-legal">
+      <a href="confidentialite.html">Politique de confidentialité</a>
+      <span>|</span>
+      <a href="mentions.html">Mentions légales</a>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
